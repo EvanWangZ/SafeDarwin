@@ -547,6 +547,32 @@ a:hover {
   align-items: center;
 }
 
+.ablation-grid {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.table-compact table {
+  font-size: 0.84rem;
+}
+
+.table-compact th,
+.table-compact td {
+  padding: 0.56rem 0.58rem;
+}
+
+.table-compact th:first-child,
+.table-compact td:first-child {
+  padding-left: 0.9rem;
+}
+
+.table-compact th:last-child,
+.table-compact td:last-child {
+  padding-right: 0.9rem;
+}
+
 .insight-stack {
   display: flex;
   flex-direction: column;
@@ -812,20 +838,22 @@ tr.ours-row:hover td {
 .bib-dots {
   display: flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.44rem;
 }
 
-.bib-dots span {
+.bib-dot {
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: #334155;
+  background: #3b4b63;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .bib-label {
-  margin-left: 0.55rem;
+  margin-left: 0.5rem;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: #94a3b8;
 }
 
@@ -861,6 +889,8 @@ tr.ours-row:hover td {
 
 .bib-body pre {
   margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .tok-type { color: #7dd3fc; }
@@ -954,6 +984,9 @@ footer a:hover {
   .metrics-grid,
   .pillar-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .ablation-grid {
+    grid-template-columns: 1fr;
   }
 }
 

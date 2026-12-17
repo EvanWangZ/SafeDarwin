@@ -4,7 +4,9 @@
 
 **Zhongan Wang**<sup>1</sup> &nbsp;&middot;&nbsp; **Zhenglin Zhou**<sup>1</sup> &nbsp;&middot;&nbsp; **Zhiliang Wu**<sup>2</sup> &nbsp;&middot;&nbsp; **Ming Li**<sup>3</sup> &nbsp;&middot;&nbsp; **Hehe Fan**<sup>1,&ast;</sup>
 
-<sup>1</sup>Zhejiang University &nbsp;&nbsp; <sup>2</sup>Nanyang Technological University &nbsp;&nbsp; <sup>3</sup>The Chinese University of Hong Kong, Shenzhen  
+<sup>1</sup>School of Artificial Intelligence, Zhejiang University  
+<sup>2</sup>College of Computing and Data Science, Nanyang Technological University  
+<sup>3</sup>School of Artificial Intelligence, The Chinese University of Hong Kong, Shenzhen  
 <sup>&ast;</sup>Corresponding author
 
 [![Project Page](https://img.shields.io/badge/Project-Page-2f5f9e?style=flat-square&logo=githubpages&logoColor=white)](https://evanwangz.github.io/SafeDarwin/)

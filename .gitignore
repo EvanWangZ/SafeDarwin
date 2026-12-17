@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Environments & secrets
+.env
+.env.*
+!.env.example
+
+# Outputs, caches & logs
+outputs/
+results/
+logs/
+*.log
+wandb/
+
+# OS & editors
+.DS_Store
+.vscode/
+.idea/

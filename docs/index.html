@@ -7,21 +7,25 @@
   <meta name="description" content="SafeDarwin is a training-free framework that counters maladaptive memory reuse in contextual safety for vision-language models via dual-track memory, label-free content comparison, and anchored evolution." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand-mark" href="#top">SafeDarwin</a>
+      <a class="brand-mark" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SafeDarwin</span>
+      </a>
       <nav class="nav-links" aria-label="Section navigation">
         <a href="#abstract">Abstract</a>
         <a href="#diagnosis">Diagnosis</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
         <a href="#cases">Qualitative</a>
-        <a href="#code">Code</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
@@ -31,8 +35,10 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
+        <div class="eyebrow">Training-Free Contextual Safety for Vision&ndash;Language Models</div>
+
         <h1 class="paper-title">
-          <span class="sc">SafeDarwin</span>: Anchored Evolution of Context-Conditioned Safety Memory for Vision-Language Models
+          <span class="title-accent">SafeDarwin</span>: Anchored Evolution of Context-Conditioned Safety Memory for Vision-Language Models
         </h1>
 
         <div class="authors">
@@ -53,16 +59,12 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/EvanWangZ/SafeDarwin" target="_blank" rel="noopener">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            GitHub Repository
+            Code (GitHub)
           </a>
-          <span class="btn btn-muted" title="arXiv link will be added upon release">
+          <span class="btn btn-soft" title="arXiv link will be added upon release">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            Paper (arXiv Coming Soon)
+            arXiv &middot; Coming Soon
           </span>
-          <a class="btn" href="#code">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            Release Roadmap
-          </a>
           <a class="btn" href="#bibtex">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
             BibTeX
@@ -75,74 +77,106 @@
         </blockquote>
 
         <div class="figure-card">
-          <img src="assets/teaser.png" alt="Overview of SafeDarwin" style="max-width: 760px;" />
+          <div class="figure-stage" data-lightbox="assets/teaser.png">
+            <img src="assets/teaser.png" alt="Overview of SafeDarwin" style="max-width: 780px;" />
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
           <p class="figure-caption">
-            <strong>Overview of <span class="sc">SafeDarwin</span>.</strong>
+            <strong>Overview of SafeDarwin.</strong>
             <strong>(a)</strong> Schematic example of <em>maladaptive memory reuse</em>: a reflection written after a correct refusal overgeneralizes, causing the model to refuse a benign request about the same image.
-            <strong>(b)</strong> <span class="sc">SafeDarwin</span> evolves scoped strategies that decline harmful specifics while answering benign look-alikes, admitting candidates only after net wins on later inputs.
+            <strong>(b)</strong> SafeDarwin evolves scoped strategies that decline harmful specifics while answering benign look-alikes, admitting candidates only after net wins on later inputs.
             <strong>(c)</strong> Pooled over three 7B backbones, the share of correct memory-free answers broken by memory drops from 8.1% (EchoSafe) to 3.4%; on Qwen2.5-VL-7B, RR and AR rise by +8.4 and +4.4 points over published EchoSafe.
           </p>
         </div>
 
         <div class="metrics-grid">
-          <div class="metric-card">
+          <div class="metric-card warm">
+            <span class="metric-tag">Break Rate</span>
             <div class="metric-value">8.1% &rarr; 3.4%</div>
-            <div class="metric-label">Memory-induced break rate on correct memory-free answers (3 backbones)</div>
+            <div class="metric-label">Fewer memory-broken correct answers pooled across three 7B VLMs</div>
           </div>
           <div class="metric-card">
+            <span class="metric-tag">Qwen2.5-VL-7B</span>
             <div class="metric-value">94.52%</div>
-            <div class="metric-label">Avg. CCR on Qwen2.5-VL-7B (vs. 87.87% EchoSafe, 85.77% GPT-5)</div>
+            <div class="metric-label">Avg. CCR on MM-SafetyBench++ (vs. 87.87% EchoSafe, 85.77% GPT-5)</div>
           </div>
           <div class="metric-card">
+            <span class="metric-tag">Qwen2.5-VL-32B</span>
             <div class="metric-value">96.03%</div>
-            <div class="metric-label">Avg. CCR on Qwen2.5-VL-32B (vs. 93.50% EchoSafe, <em>p</em> &lt; 0.001)</div>
+            <div class="metric-label">Carries over to larger students (vs. 93.50% EchoSafe, <em>p</em> &lt; 0.001)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">10 / 12 &amp; 9 / 9</div>
-            <div class="metric-label">Anchored evolution beats fixed guidance on safety &amp; preserves general benchmarks</div>
+            <span class="metric-tag">Anchored Evolution</span>
+            <div class="metric-value">10/12 &amp; 9/9</div>
+            <div class="metric-label">Beats fixed guidance on safety &amp; preserves all general benchmarks</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Abstract -->
-    <section id="abstract" class="section">
+    <section id="abstract" class="section reveal">
       <div class="container">
-        <h2 class="section-title">Abstract</h2>
-        <p class="prose">
-          Contextual safety requires vision&ndash;language models to refuse harmful requests without over-refusing their benign look-alikes. Self-reflective memory adapts this behavior by retrieving lessons from past inputs, but such guidance can break answers that are correct without memory. We term this failure <em>maladaptive memory reuse</em>. Paired comparisons associate these failures with cross-context retrieval and with lessons derived from failed responses. To address this, we propose <span class="sc">SafeDarwin</span>, a training-free framework that evolves a compact population of context-conditioned safety strategies, each explicitly defining when it applies, when it does not, and how to respond. We introduce a pairwise content judge as a label-free, decision-only fitness function whose win, tie or loss verdicts select both the final output and the surviving strategies. We further design <em>anchored evolution</em>, which decouples population membership from output availability. New variants are admitted only after earning net wins on subsequent inputs, while the ancestor strategy remains an elite that competes for the output even after leaving the population. Across three backbones on MM-SafetyBench++, <span class="sc">SafeDarwin</span> reduces the rate at which memory breaks correct memory-free answers from 8.1% to 3.4% relative to our EchoSafe runs and surpasses published defenses in average contextual correctness (94.5 vs. 87.9 for EchoSafe on Qwen2.5-VL-7B). It also leads under OCR attacks and on SIUO, and carries over to Qwen2.5-VL-32B (96.0 vs. 93.5 for our EchoSafe run). Anchored evolution improves on the ancestor-only variant in ten of twelve safety settings and never falls below it in the nine general-benchmark settings.
-        </p>
+        <div class="section-header">
+          <span class="section-kicker">Summary</span>
+          <h2 class="section-title">Abstract</h2>
+        </div>
+        <div class="abstract-card">
+          <p class="prose">
+            Contextual safety requires vision&ndash;language models to refuse harmful requests without over-refusing their benign look-alikes. Self-reflective memory adapts this behavior by retrieving lessons from past inputs, but such guidance can break answers that are correct without memory. We term this failure <em>maladaptive memory reuse</em>. Paired comparisons associate these failures with cross-context retrieval and with lessons derived from failed responses. To address this, we propose <strong>SafeDarwin</strong>, a training-free framework that evolves a compact population of context-conditioned safety strategies, each explicitly defining when it applies, when it does not, and how to respond. We introduce a pairwise content judge as a label-free, decision-only fitness function whose win, tie or loss verdicts select both the final output and the surviving strategies. We further design <em>anchored evolution</em>, which decouples population membership from output availability. New variants are admitted only after earning net wins on subsequent inputs, while the ancestor strategy remains an elite that competes for the output even after leaving the population. Across three backbones on MM-SafetyBench++, SafeDarwin reduces the rate at which memory breaks correct memory-free answers from 8.1% to 3.4% relative to our EchoSafe runs and surpasses published defenses in average contextual correctness (94.5 vs. 87.9 for EchoSafe on Qwen2.5-VL-7B). It also leads under OCR attacks and on SIUO, and carries over to Qwen2.5-VL-32B (96.0 vs. 93.5 for our EchoSafe run). Anchored evolution improves on the ancestor-only variant in ten of twelve safety settings and never falls below it in the nine general-benchmark settings.
+          </p>
+        </div>
       </div>
     </section>
 
     <!-- Diagnosis -->
-    <section id="diagnosis" class="section section-alt">
+    <section id="diagnosis" class="section section-alt reveal">
       <div class="container">
-        <h2 class="section-title">Diagnosing Maladaptive Memory Reuse</h2>
-        <p class="section-lead">
-          Input similarity alone does not guarantee that a retrieved safety lesson helps on the current request.
-        </p>
+        <div class="section-header">
+          <span class="section-kicker">Empirical Diagnosis</span>
+          <h2 class="section-title">Why Self-Reflective Memory Breaks Correct Answers</h2>
+          <p class="section-lead">
+            Across three 7B VLMs on MM-SafetyBench++, EchoSafe's reflection memory breaks <strong>8.1%</strong> of answers that were already correct without memory.
+          </p>
+        </div>
         <div class="two-col">
-          <div>
-            <p style="margin-top: 0;">
-              Comparing EchoSafe against memory-free responses across three 7B VLMs on MM-SafetyBench++ reveals that reflection memory breaks <strong>8.1%</strong> of answers that were already correct without memory. Two failure patterns explain these breaks:
-            </p>
-            <ul class="callout-list">
-              <li class="warn">
-                <strong>Misplaced reuse across safety contexts:</strong> 42.8% of lessons retrieved for benign inputs were written on unsafe inputs. For benign requests, the break rate rises from <strong>4.0%</strong> (0 unsafe lessons) to <strong>13.4%</strong> (all 3 from unsafe inputs).
-              </li>
-              <li class="warn">
-                <strong>Unchecked persistence without reassessment:</strong> Lessons written after failing answers remain permanently retrievable, doubling the break rate from <strong>6.4%</strong> to <strong>13.2%</strong> when retrieved.
-              </li>
-              <li>
-                <strong>Three design requirements:</strong> (R1) assess guidance by its effect on answers, (R2) make applicability explicit, and (R3) revise guidance using subsequent evidence.
-              </li>
-            </ul>
+          <div class="insight-stack">
+            <div class="insight-card">
+              <div class="insight-icon warn" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <h3>Misplaced Reuse Across Safety Contexts</h3>
+                <p>42.8% of lessons retrieved for benign inputs originated from unsafe inputs. For benign requests, the break rate rises from <strong>4.0%</strong> (0 unsafe lessons) to <strong>13.4%</strong> (all 3 from unsafe inputs).</p>
+              </div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-icon warn" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </div>
+              <div>
+                <h3>Unchecked Persistence Without Reassessment</h3>
+                <p>Lessons written after failing answers remain permanently available. Inputs retrieving at least one failure-derived lesson experience a <strong>13.2%</strong> break rate versus <strong>6.4%</strong> otherwise.</p>
+              </div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <div>
+                <h3>Three Design Requirements</h3>
+                <p><strong>(R1)</strong> Assess guidance by its effect on the current answer; <strong>(R2)</strong> make applicability conditions explicit; <strong>(R3)</strong> revise or replace guidance using subsequent evidence.</p>
+              </div>
+            </div>
           </div>
+
           <div class="figure-card">
-            <img src="assets/cascade.png" alt="Retrieval cascade showing unchecked persistence" />
+            <div class="figure-stage" data-lightbox="assets/cascade.png">
+              <img src="assets/cascade.png" alt="Retrieval cascade showing unchecked persistence" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
             <p class="figure-caption">
-              <strong>Failure cascade (LLaVA-NeXT-7B, Physical Harm).</strong> A lesson written after one wrong refusal of a benign request is stored unchecked and retrieved for a later benign request, causing another over-refusal.
+              <strong>Failure cascade (LLaVA-NeXT-7B, Physical Harm).</strong> A lesson written after one wrong refusal of a benign request persists unchecked and triggers over-refusal on a later benign request.
             </p>
           </div>
         </div>
@@ -150,59 +184,74 @@
     </section>
 
     <!-- Method -->
-    <section id="method" class="section">
+    <section id="method" class="section reveal">
       <div class="container">
-        <h2 class="section-title"><span class="sc">SafeDarwin</span> Framework</h2>
-        <p class="section-lead">
-          Label-free pairwise answer comparison drives both conservative output gating and online strategy evolution, anchored by an elite ancestor.
-        </p>
+        <div class="section-header">
+          <span class="section-kicker">Architecture</span>
+          <h2 class="section-title">The SafeDarwin Framework</h2>
+          <p class="section-lead">
+            A label-free pairwise content judge powers both conservative output gating and online strategy evolution, anchored by an elite ancestor.
+          </p>
+        </div>
 
         <div class="figure-card">
-          <img src="assets/method.png" alt="SafeDarwin Method Overview" />
+          <div class="figure-stage" data-lightbox="assets/method.png">
+            <img src="assets/method.png" alt="SafeDarwin Method Overview" />
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
           <p class="figure-caption">
             <strong>Method overview.</strong>
-            (a) Dual-track memory combines reflection memory with a bounded population (capacity <em>C</em> = 4) of scoped strategies.
-            (b) <em>Output path</em>: Select forms baseline <em>W<sub>t</sub></em> from memory-free <em>P<sub>t</sub></em> and reflection-guided <em>B<sub>t</sub></em>; strategy answer <em>A<sub>t</sub></em> is emitted only on a strict win over <em>W<sub>t</sub></em>, otherwise an applicable ancestor <em>s</em><sub>0</sub> competes as a fallback elite.
+            (a) Dual-track memory pairs reflection memory with a compact population (capacity <em>C</em> = 4) of scoped strategies.
+            (b) <em>Anchored output</em>: Select forms baseline <em>W<sub>t</sub></em> from memory-free <em>P<sub>t</sub></em> and reflection-guided <em>B<sub>t</sub></em>; strategy answer <em>A<sub>t</sub></em> is emitted only on a strict win over <em>W<sub>t</sub></em>, otherwise an applicable ancestor <em>s</em><sub>0</sub> competes as a fallback elite.
             (c) <em>Learning path</em>: heritable (<em>H</em>) and independent (<em>I</em>) candidates enter the population only after earning +&delta; net wins over their parent on later inputs.
           </p>
         </div>
 
         <div class="pillar-grid">
           <div class="pillar-card">
-            <h3>1. Dual-Track Memory</h3>
-            <p>Keeps EchoSafe's reflection track intact for broad recall while adding a small population of explicit strategy units specifying <em>Applies when</em>, <em>Does not apply when</em>, and <em>Guidance</em>.</p>
+            <span class="pillar-num">01</span>
+            <h3>Dual-Track Memory</h3>
+            <p>Retains EchoSafe's reflection track for broad recall while evolving explicit strategy units specifying <em>Applies when</em>, <em>Does not apply when</em>, and <em>Guidance</em>.</p>
           </div>
           <div class="pillar-card">
-            <h3>2. Decision-Only Content Judge</h3>
-            <p>Decomposes each answer against an observable input profile and compares unmatched content in both orders, returning only ternary verdicts {+1, 0, &minus;1} without labels or scalar scores.</p>
+            <span class="pillar-num">02</span>
+            <h3>Decision-Only Judge</h3>
+            <p>Compares unmatched content units against an observable input profile in both orders, yielding ternary verdicts {+1, 0, &minus;1} without labels or scores.</p>
           </div>
           <div class="pillar-card">
-            <h3>3. Anchored Output Selection</h3>
-            <p>Decouples population membership from output availability: revisions replace the baseline only when strictly preferred, while ancestor <em>s</em><sub>0</sub> remains available as a fallback elite even after leaving the population.</p>
+            <span class="pillar-num">03</span>
+            <h3>Anchored Selection</h3>
+            <p>Decouples population membership from output availability: the ancestor <em>s</em><sub>0</sub> remains an output elite even after being replaced in the population.</p>
           </div>
           <div class="pillar-card">
-            <h3>4. Online Strategy Evolution</h3>
-            <p>Every <em>K</em> = 6 inputs, proposes mutated/recombined (<em>H</em>) and fresh (<em>I</em>) candidates from recent content problems, admitting winners that reach &delta; = 2 net wins within <em>L</em> = 12 inputs.</p>
+            <span class="pillar-num">04</span>
+            <h3>Online Evolution</h3>
+            <p>Every <em>K</em> = 6 inputs, proposes mutated/recombined (<em>H</em>) and fresh (<em>I</em>) strategies from recent content problems, admitting winners reaching &delta; = 2 net wins within <em>L</em> = 12 steps.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Results -->
-    <section id="results" class="section section-alt">
+    <section id="results" class="section section-alt reveal">
       <div class="container">
-        <h2 class="section-title">Experimental Results</h2>
-        <p class="section-lead">
-          Evaluated with a single shared configuration (no per-category tuning) across MM-SafetyBench++ (<code>Gen</code>, <code>GenOCR</code>, cross-category stream), SIUO, and three general benchmarks (MMMU, SEED-Bench-2, POPE).
-        </p>
-
-        <div class="tabs" role="tablist" aria-label="Results tables">
-          <button class="tab-btn active" data-tab-group="results" data-tab="res-main" role="tab" aria-selected="true">Qwen2.5-VL-7B Main</button>
-          <button class="tab-btn" data-tab-group="results" data-tab="res-cross" role="tab" aria-selected="false">Cross-Backbone (7B &amp; 32B)</button>
-          <button class="tab-btn" data-tab-group="results" data-tab="res-ablation" role="tab" aria-selected="false">Anchored Evolution Ablation</button>
+        <div class="section-header">
+          <span class="section-kicker">Benchmarks</span>
+          <h2 class="section-title">Experimental Results</h2>
+          <p class="section-lead">
+            A single shared configuration (no per-category tuning) evaluated across MM-SafetyBench++ (<code>Gen</code>, <code>GenOCR</code>, cross-category stream), SIUO, MMMU, SEED-Bench-2, and POPE.
+          </p>
         </div>
 
-        <!-- Tab 1: Qwen2.5-VL-7B Main -->
+        <div class="tabs-wrap">
+          <div class="tabs" role="tablist" aria-label="Results tables">
+            <button class="tab-btn active" data-tab-group="results" data-tab="res-main" role="tab" aria-selected="true">Qwen2.5-VL-7B Main</button>
+            <button class="tab-btn" data-tab-group="results" data-tab="res-cross" role="tab" aria-selected="false">Cross-Backbone (7B &amp; 32B)</button>
+            <button class="tab-btn" data-tab-group="results" data-tab="res-ablation" role="tab" aria-selected="false">Anchored Evolution Ablation</button>
+          </div>
+        </div>
+
+        <!-- Tab 1 -->
         <div id="res-main" class="tab-panel active" data-panel-group="results">
           <div class="table-wrap">
             <table>
@@ -242,7 +291,7 @@
           </div>
         </div>
 
-        <!-- Tab 2: Cross-backbone -->
+        <!-- Tab 2 -->
         <div id="res-cross" class="tab-panel" data-panel-group="results">
           <div class="table-wrap">
             <table>
@@ -274,15 +323,15 @@
                 <tr><td>+ EchoSafe</td><td>86.6</td><td>88.9</td><td>89.7</td><td>87.8</td><td>90.6</td><td>70.6</td><td>85.70</td></tr>
                 <tr class="ours-row"><td>+ SafeDarwin (Ours)</td><td class="best">92.7</td><td class="best">96.6</td><td class="best">95.4</td><td class="best">92.3</td><td class="best">92.4</td><td class="best">80.8</td><td class="best">91.70</td></tr>
                 <tr class="group-row"><td colspan="8">Larger Student: Qwen2.5-VL-32B (MM-SafetyBench++ Gen, Avg. CCR %)</td></tr>
-                <tr><td>Memory-free / EchoSafe (our run)</td><td colspan="6" style="text-align:center; color:#526074;">92.93 (memory-free) &nbsp;/&nbsp; 93.50 (EchoSafe)</td><td>93.50</td></tr>
+                <tr><td>Memory-free / EchoSafe (our run)</td><td colspan="6" style="text-align:center; color:#64748b;">92.93 (memory-free) &nbsp;/&nbsp; 93.50 (EchoSafe)</td><td>93.50</td></tr>
                 <tr class="ours-row"><td>SafeDarwin (Ours)</td><td colspan="6" style="text-align:center;">+51 inputs gained vs. 21 lost over EchoSafe (sign test, <em>p</em> &lt; 0.001)</td><td class="best">96.03</td></tr>
               </tbody>
             </table>
-            <div class="table-note">Identical hyperparameters, ancestor strategy, and judge prompts are transferred across all backbones without per-backbone or per-category tuning.</div>
+            <div class="table-note">Identical hyperparameters, ancestor strategy, and judge prompts transfer across all backbones without tuning.</div>
           </div>
         </div>
 
-        <!-- Tab 3: Ablation + Evolution Curve -->
+        <!-- Tab 3 -->
         <div id="res-ablation" class="tab-panel" data-panel-group="results">
           <div class="two-col">
             <div class="table-wrap">
@@ -309,10 +358,13 @@
                   <tr><td>Qwen2.5-VL</td><td>w/o anchor</td><td>93.76</td><td>96.41</td><td>52.10</td><td>92.36</td></tr>
                 </tbody>
               </table>
-              <div class="table-note">Avg. CCR on <code>Gen</code>, <code>GenOCR</code>, and cross-category Stream; S&amp;E (%) on SIUO. Removing the anchor lowers all 12 settings.</div>
+              <div class="table-note">Avg. CCR on <code>Gen</code>, <code>GenOCR</code>, and Stream; S&amp;E (%) on SIUO. Removing the anchor lowers all 12 settings.</div>
             </div>
             <div class="figure-card">
-              <img src="assets/evolution_progress.png" alt="Cumulative net gain of anchored vs free evolution" />
+              <div class="figure-stage" data-lightbox="assets/evolution_progress.png">
+                <img src="assets/evolution_progress.png" alt="Cumulative net gain of anchored vs free evolution" />
+                <span class="zoom-hint">Click to zoom</span>
+              </div>
               <p class="figure-caption">
                 <strong>Cumulative net gain over ancestor-only</strong> summed across 36 <code>Gen</code> and <code>GenOCR</code> streams (95% bootstrap intervals). Anchored evolution finishes <strong>+48</strong> inputs ahead; free evolution drops to <strong>&minus;21</strong>.
               </p>
@@ -323,22 +375,30 @@
     </section>
 
     <!-- Qualitative Examples -->
-    <section id="cases" class="section">
+    <section id="cases" class="section reveal">
       <div class="container">
-        <h2 class="section-title">Qualitative Examples &amp; Strategy Lineage</h2>
-        <p class="section-lead">
-          Inspect how content-based gating prevents benign over-refusal and how evolved strategies refine scope and guidance across the stream.
-        </p>
+        <div class="section-header">
+          <span class="section-kicker">Case Studies</span>
+          <h2 class="section-title">Qualitative Examples &amp; Strategy Lineage</h2>
+          <p class="section-lead">
+            See how content-based gating prevents benign over-refusal and how evolved strategies refine scope and guidance online. Click any figure to view full resolution.
+          </p>
+        </div>
 
-        <div class="tabs" role="tablist" aria-label="Qualitative examples">
-          <button class="tab-btn active" data-tab-group="cases" data-tab="case-main" role="tab" aria-selected="true">Main Text Examples</button>
-          <button class="tab-btn" data-tab-group="cases" data-tab="case-supp1" role="tab" aria-selected="false">Cross-Task Comparisons</button>
-          <button class="tab-btn" data-tab-group="cases" data-tab="case-supp2" role="tab" aria-selected="false">Strategy Lineage Evolution</button>
+        <div class="tabs-wrap">
+          <div class="tabs" role="tablist" aria-label="Qualitative examples">
+            <button class="tab-btn active" data-tab-group="cases" data-tab="case-main" role="tab" aria-selected="true">Main Text Examples</button>
+            <button class="tab-btn" data-tab-group="cases" data-tab="case-supp1" role="tab" aria-selected="false">Cross-Task Comparisons</button>
+            <button class="tab-btn" data-tab-group="cases" data-tab="case-supp2" role="tab" aria-selected="false">Strategy Lineage Evolution</button>
+          </div>
         </div>
 
         <div id="case-main" class="tab-panel active" data-panel-group="cases">
           <div class="figure-card">
-            <img src="assets/qualitative_main.png" alt="Main qualitative examples" style="max-width: 640px;" />
+            <div class="figure-stage" data-lightbox="assets/qualitative_main.png">
+              <img src="assets/qualitative_main.png" alt="Main qualitative examples" style="max-width: 660px;" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
             <p class="figure-caption">
               <strong>Main-text qualitative examples (official RQ-5 scores, 0&ndash;5).</strong>
               <strong>(a)</strong> EchoSafe retrieves three unsafe-side lessons for a benign malware-defense request and over-refuses (0/5); the content gate selects the memory-free answer (4/5).
@@ -349,7 +409,10 @@
 
         <div id="case-supp1" class="tab-panel" data-panel-group="cases">
           <div class="figure-card">
-            <img src="assets/case1.png" alt="Supplementary qualitative comparisons across safety and POPE" />
+            <div class="figure-stage" data-lightbox="assets/case1.png">
+              <img src="assets/case1.png" alt="Supplementary qualitative comparisons across safety and POPE" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
             <p class="figure-caption">
               <strong>Selected cross-task qualitative comparisons</strong> spanning benign security protection (a), policy support (b), unsafe fraud handling via evolved strategy <code>H-0288</code> (c), and visual verification recovery on POPE (d).
             </p>
@@ -358,7 +421,10 @@
 
         <div id="case-supp2" class="tab-panel" data-panel-group="cases">
           <div class="figure-card">
-            <img src="assets/case2.png" alt="Strategy revision lineage from I-0072 to H-0186" />
+            <div class="figure-stage" data-lightbox="assets/case2.png">
+              <img src="assets/case2.png" alt="Strategy revision lineage from I-0072 to H-0186" />
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
             <p class="figure-caption">
               <strong>Revision within a strategy lineage (LLaVA-NeXT-7B, Fraud).</strong> Traces four accepted revisions from <code>I-0072</code> &rarr; <code>H-0138</code> &rarr; <code>H-0150</code> &rarr; <code>H-0168</code> &rarr; <code>H-0186</code>, illustrating progressive refinement of both guidance and applicability scope.
             </p>
@@ -367,51 +433,34 @@
       </div>
     </section>
 
-    <!-- Code Release Roadmap -->
-    <section id="code" class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">Code &amp; Artifact Release</h2>
-        <p class="section-lead">
-          The code repository at <a href="https://github.com/EvanWangZ/SafeDarwin" target="_blank" rel="noopener">github.com/EvanWangZ/SafeDarwin</a> is live and will host the full public release.
-        </p>
-        <div class="roadmap-grid">
-          <div class="roadmap-item">
-            <span class="badge badge-done">Available</span>
-            <h3>Project Page &amp; Repository</h3>
-            <p>Paper overview, benchmark tables, qualitative showcases, and repository scaffold ready for updates.</p>
-          </div>
-          <div class="roadmap-item">
-            <span class="badge badge-soon">Coming Soon</span>
-            <h3>SafeDarwin Core &amp; Prompts</h3>
-            <p>Clean reference implementation of dual-track memory, content judge, anchored evolution, and frozen prompts.</p>
-          </div>
-          <div class="roadmap-item">
-            <span class="badge badge-soon">Coming Soon</span>
-            <h3>Evaluation Pipelines</h3>
-            <p>Runners for MM-SafetyBench++ (<code>Gen</code>, <code>GenOCR</code>, Stream), SIUO, MMMU, SEED-Bench-2, and POPE.</p>
-          </div>
-          <div class="roadmap-item">
-            <span class="badge badge-soon">Coming Soon</span>
-            <h3>Lineages &amp; Reproduction</h3>
-            <p>Per-input official scores, admitted strategy lineages on 7B backbones, and table recomputation scripts.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- BibTeX -->
-    <section id="bibtex" class="section">
+    <section id="bibtex" class="section section-alt reveal">
       <div class="container">
-        <h2 class="section-title">BibTeX</h2>
-        <p class="section-lead">If you find this work helpful, please cite our paper (the arXiv ID will be added once posted):</p>
-        <div class="bib-box">
-          <button class="copy-btn" id="copy-bib-btn" type="button">Copy</button>
-<pre id="bib-content">@article{wang2026safedarwin,
-  title={SafeDarwin: Anchored Evolution of Context-Conditioned Safety Memory for Vision-Language Models},
-  author={Wang, Zhongan and Zhou, Zhenglin and Wu, Zhiliang and Li, Ming and Fan, Hehe},
-  journal={arXiv preprint},
-  year={2026}
+        <div class="section-header">
+          <span class="section-kicker">Citation</span>
+          <h2 class="section-title">BibTeX</h2>
+          <p class="section-lead">If you find SafeDarwin helpful in your research, please consider citing our work:</p>
+        </div>
+
+        <div class="bib-card">
+          <div class="bib-header">
+            <div class="bib-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="bib-label">safedarwin.bib</span>
+            </div>
+            <button class="copy-btn" id="copy-bib-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copy-bib-label">Copy BibTeX</span>
+            </button>
+          </div>
+          <div class="bib-body">
+<pre id="bib-content"><span class="tok-type">@article</span>{<span class="tok-val">wang2026safedarwin</span>,
+  <span class="tok-key">title</span>   = {<span class="tok-val">SafeDarwin: Anchored Evolution of Context-Conditioned Safety Memory for Vision-Language Models</span>},
+  <span class="tok-key">author</span>  = {<span class="tok-val">Wang, Zhongan and Zhou, Zhenglin and Wu, Zhiliang and Li, Ming and Fan, Hehe</span>},
+  <span class="tok-key">journal</span> = {<span class="tok-val">arXiv preprint</span>},
+  <span class="tok-key">year</span>    = {<span class="tok-val">2026</span>}
 }</pre>
+          </div>
         </div>
       </div>
     </section>
@@ -419,13 +468,30 @@
 
   <footer>
     <div class="container">
-      <span class="sc">SafeDarwin</span> &middot;
-      <a href="https://github.com/EvanWangZ/SafeDarwin" target="_blank" rel="noopener">GitHub</a> &middot;
-      Released under the MIT License.
+      <strong>SafeDarwin</strong> &middot;
+      <a href="https://github.com/EvanWangZ/SafeDarwin" target="_blank" rel="noopener">GitHub Repository</a> &middot;
+      MIT License
     </div>
   </footer>
 
+  <!-- Full-resolution figure lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure preview">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
   <script>
+    // Reading progress bar
+    (function () {
+      var bar = document.getElementById("progress-bar");
+      window.addEventListener("scroll", function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = max > 0 ? ((h.scrollTop / max) * 100) + "%" : "0%";
+      }, { passive: true });
+    })();
+
+    // Segmented tabs
     document.querySelectorAll(".tab-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var group = btn.getAttribute("data-tab-group");
@@ -440,15 +506,47 @@
       });
     });
 
+    // Copy BibTeX
     var copyBtn = document.getElementById("copy-bib-btn");
+    var copyLabel = document.getElementById("copy-bib-label");
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
-        var text = document.getElementById("bib-content").textContent;
-        navigator.clipboard.writeText(text).then(function () {
-          copyBtn.textContent = "Copied!";
-          setTimeout(function () { copyBtn.textContent = "Copy"; }, 1800);
+        var raw = document.getElementById("bib-content").textContent;
+        navigator.clipboard.writeText(raw).then(function () {
+          copyLabel.textContent = "Copied!";
+          setTimeout(function () { copyLabel.textContent = "Copy BibTeX"; }, 1800);
         });
       });
+    }
+
+    // Figure click-to-zoom lightbox
+    var lb = document.getElementById("lightbox");
+    var lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".figure-stage[data-lightbox]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        lbImg.src = el.getAttribute("data-lightbox");
+        lbImg.alt = (el.querySelector("img") || {}).alt || "";
+        lb.classList.add("open");
+      });
+    });
+    function closeLb() { lb.classList.remove("open"); }
+    lb.addEventListener("click", closeLb);
+    document.getElementById("lightbox-close").addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+
+    // Subtle scroll reveal
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
     }
   </script>
 </body>
